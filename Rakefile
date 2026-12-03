@@ -213,16 +213,22 @@ namespace :set_up do
 
   namespace :nix do
     NIX_PACKAGES = [
-      # display             Rake task   Nix package
-      # -----------------------------------------------------
-      ['Git',               :git,       'nixpkgs#git'],
-      ['GNU Privacy Guard', :gnupg,     'nixpkgs#gnupg'],
-      ['iTerm2',            :iterm2,    'nixpkgs#iterm2'],
-      ['Oh My Zsh',         :oh_my_zsh, 'nixpkgs#oh-my-zsh'],
-      ['Pandoc',            :pandoc,    'nixpkgs#pandoc'],
-      [underscore('tmux'),  :tmux,      'nixpkgs#tmux'],
-      [underscore('tree'),  :tree,      'nixpkgs#tree'],
-      ['Vim',               :vim,       'nixpkgs#vim'],
+      # Display             Rake task         Nix package                 Unfree?
+      # -------------------------------------------------------------------------
+      ['Bruno',             :bruno,           'nixpkgs#bruno'],
+      ['drawio',            :drawio,          'nixpkgs#drawio'],
+      ['Git',               :git,             'nixpkgs#git'],
+      ['GNU Privacy Guard', :gnupg,           'nixpkgs#gnupg'],
+      ['iTerm2',            :iterm2,          'nixpkgs#iterm2'],
+      ['mise-en-place',     :mise,            'nixpkgs#mise'],
+      ['MuseScore',         :musescore,       'nixpkgs#musescore'],
+      ['Oh My Zsh',         :oh_my_zsh,       'nixpkgs#oh-my-zsh'],
+      ['Pandoc',            :pandoc,          'nixpkgs#pandoc'],
+      [underscore('tmux'),  :tmux,            'nixpkgs#tmux'],
+      [underscore('tree'),  :tree,            'nixpkgs#tree'],
+      ['Typora',            :typora,          'nixpkgs#typora',           true],
+      ['Vim',               :vim,             'nixpkgs#vim'],
+      ['YubiKey Manager',   :yubikey_manager, 'nixpkgs#yubikey-manager'],
     ]
 
     desc 'Install all Nix packages'
@@ -232,16 +238,22 @@ namespace :set_up do
       desc 'Install all Nix packages'
       task :all => NIX_PACKAGES.map { |p| p[1] }
 
-      NIX_PACKAGES.each do |display, rake_task, nix_package|
+      NIX_PACKAGES.each do |display, rake_task, nix_package, is_unfree|
         desc "Install #{display} Nix package in current profile"
         task rake_task => 'set_up:nix' do
           `nix profile list | grep 'Name:' | grep #{nix_package.gsub('nixpkgs#', '')}`
           if $?.success?
             success "Found Nix package #{underscore(nix_package)} in current profile"
           else
-            result = `nix profile add #{nix_package}`
+            if is_unfree
+              result = `NIXPKGS_ALLOW_UNFREE=1 nix profile add --impure #{nix_package}`
+              success_msg = "Installed unfree Nix package #{underscore(nix_package)} in current profile"
+            else
+              result = `nix profile add #{nix_package}`
+              success_msg = "Installed Nix package #{underscore(nix_package)} in current profile"
+            end
             if $?.success?
-              success "Installed Nix package #{underscore(nix_package)} in current profile"
+              success success_msg
             else
               fail result
             end
