@@ -20,7 +20,20 @@
 	current-branch = rev-parse --abbrev-ref HEAD
 	lg = log --abbrev-commit --decorate --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset'
 	spring-cleaning = for-each-ref --format='%(refname:short) ... %(committerdate:short)' --sort=-committerdate
-	sum = "!PAGER=cat git show --format=format:%H%n --no-patch"
+	sum = "!c() { \
+	  has_ref=; \
+	  for arg in \"$@\"; do \
+	    case \"$arg\" in \
+	      -*) ;; \
+	      *) has_ref=1 ;; \
+	    esac; \
+	  done; \
+	  if test -n \"$has_ref\"; then \
+	    git rev-parse \"$@\"; \
+	  else \
+	    git rev-parse \"$@\" HEAD; \
+	  fi; \
+	}; c"
 	timestamp = "!PAGER=cat git show --format=format:%ad%n --no-patch"
 	touch = "!git commit --amend --date=\"`date`\" --no-edit" $*
 [push]
