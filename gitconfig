@@ -19,6 +19,7 @@
 [alias]
 	current-branch = rev-parse --abbrev-ref HEAD
 	lg = log --abbrev-commit --decorate --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset'
+	rl = reflog --date=relative --pretty=short
 	spring-cleaning = for-each-ref --format='%(refname:short) ... %(committerdate:short)' --sort=-committerdate
 	sum = "!c() { \
 	  has_ref=; \
