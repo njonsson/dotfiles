@@ -219,6 +219,7 @@ namespace :set_up do
       ['drawio',            :drawio,          'nixpkgs#drawio'],
       ['Git',               :git,             'nixpkgs#git'],
       ['GNU Privacy Guard', :gnupg,           'nixpkgs#gnupg'],
+      ['IntelliJ IDEA',     :intellij_idea,   'nixpkgs#intellij-idea',    true],
       ['iTerm2',            :iterm2,          'nixpkgs#iterm2'],
       ['mise-en-place',     :mise,            'nixpkgs#mise'],
       ['MuseScore',         :musescore,       'nixpkgs#musescore'],
