@@ -221,6 +221,7 @@ namespace :set_up do
       ['GNU Privacy Guard', :gnupg,           'nixpkgs#gnupg'],
       ['IntelliJ IDEA',     :intellij_idea,   'nixpkgs#intellij-idea',    true],
       ['iTerm2',            :iterm2,          'nixpkgs#iterm2'],
+      ['Keybase',           :keybase,         'nixpkgs#keybase'],
       ['mise-en-place',     :mise,            'nixpkgs#mise'],
       ['MuseScore',         :musescore,       'nixpkgs#musescore'],
       ['Oh My Zsh',         :oh_my_zsh,       'nixpkgs#oh-my-zsh'],
