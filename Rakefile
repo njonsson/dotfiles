@@ -23,10 +23,14 @@ def basename(path)
   end
 end
 
-def delete_if_exists(file)
+def delete_if_exists(file, sudo: false)
   if File.exist?(file) || File.symlink?(file)
     if @force
-      File.delete file
+      if sudo
+        sh 'sudo', 'rm', file, verbose: false
+      else
+        File.delete file
+      end
       info "Deleted #{underscore(short_name(file))}"
     else
       warning "Not replacing existing #{underscore(short_name(file))}"
@@ -266,15 +270,19 @@ namespace :set_up do
 
     desc "Symlink Nix packages into #{underscore('/Applications/')}"
     task :symlinks do
-      sh 'sudo', '--validate', verbose: false
       Dir.glob("#{HOME}/.nix-profile/Applications/*.app") do |app_path|
         app_basename = File.basename(app_path)
         target = "/Applications/#{app_basename}"
-        if delete_if_exists(target)
+        if delete_if_exists(target, sudo: true)
           sh 'sudo', 'ln', '-s', app_path, target, verbose: false
-          success "Linked #{underscore(short_name(app_path))} as #{underscore(target)}"
+          success "Symlinked #{underscore(short_name(app_path))} to #{underscore(short_name(target))}"
         end
       end
+    end
+
+    namespace :symlinks do
+      desc "Symlink Nix packages into #{underscore('/Applications/')}, replacing files as necessary"
+      task :force => [:set_force_option, 'set_up:nix:symlinks']
     end
   end
 end
