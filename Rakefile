@@ -223,6 +223,7 @@ namespace :set_up do
       ['drawio',            :drawio,          'nixpkgs#drawio'],
       ['Git',               :git,             'nixpkgs#git'],
       ['GNU Privacy Guard', :gnupg,           'nixpkgs#gnupg'],
+      ['Hex Fiend',         :hex_fiend,       'nixpkgs#hexfiend'],
       ['IntelliJ IDEA',     :intellij_idea,   'nixpkgs#intellij-idea',    true],
       ['iTerm2',            :iterm2,          'nixpkgs#iterm2'],
       ['Keybase',           :keybase,         'nixpkgs#keybase'],
