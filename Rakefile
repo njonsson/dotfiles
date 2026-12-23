@@ -266,12 +266,12 @@ namespace :set_up do
 
     desc "Symlink Nix packages into #{underscore('/Applications/')}"
     task :symlinks do
-      sh 'sudo', '--validate'
+      sh 'sudo', '--validate', verbose: false
       Dir.glob("#{HOME}/.nix-profile/Applications/*.app") do |app_path|
         app_basename = File.basename(app_path)
         target = "/Applications/#{app_basename}"
         if delete_if_exists(target)
-          sh 'sudo', 'ln', '-s', app_path, target
+          sh 'sudo', 'ln', '-s', app_path, target, verbose: false
           success "Linked #{underscore(short_name(app_path))} as #{underscore(target)}"
         end
       end
