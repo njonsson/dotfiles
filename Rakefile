@@ -79,7 +79,7 @@ end
 
 def short_name(path)
   relative_name(path).sub(/^#{Regexp.escape HOME}/, '~')
-    .sub(/^([^~])/, './\\1')
+    .sub(/^([^~\/])/, './\\1')
 end
 
 def success(message)
